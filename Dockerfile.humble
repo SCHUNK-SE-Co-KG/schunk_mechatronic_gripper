@@ -35,7 +35,8 @@ RUN rosdep init || true && \
     rosdep install --from-paths /schunk_mechatronic_gripper/src --ignore-src -y
 
 # Install Python packages
-RUN pip install -e /schunk_mechatronic_gripper/src/schunk_gripper_library && \
+RUN pip install 'pytest>=8,<9' && \
+    pip install -e /schunk_mechatronic_gripper/src/schunk_gripper_library && \
     pip install -e /schunk_mechatronic_gripper/src/schunk_gripper_dummy
 
 # Build ROS workspace
